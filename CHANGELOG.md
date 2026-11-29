@@ -95,6 +95,23 @@
 - `esm-tableau-de-bord-app` 1.5.10 : onglet **Ventes › Dérogations** (actes bloqués des visites ouvertes, bouton
   « Accorder une dérogation », historique sur 30 jours) ; parcours et assistant mis à jour (blocage, dérogation,
   prix des médicaments).
+- Correctifs du retest du 27/11/2026 (patient TEST 1000EFK, facture 0025-7), déployés le 29/11/2026 à 20:58 UTC
+  après sauvegarde `openmrs_avant_correctifs_retest_20261129_2046` :
+  - `hgest` 1.0.1 : le module billing traite chaque prescription dans son propre fil ; un examen et un médicament
+    signés ensemble prenaient la même position (`line_item_order`) sur la facture de visite et Hibernate ne
+    chargeait qu'une des deux lignes. La facture affichait 8 000 au lieu de 10 500 et « Finaliser » échouait
+    (`lineItemsCannotBeRemovedFromNonPendingBill`). Les ajouts passent désormais un par un (verrou), sur la facture
+    relue en base, en dernière position. Seule la facture test 0025-7 était touchée (réparée par
+    `grille/correctifs_retest_20261129.sql`).
+  - `esm-tableau-de-bord-app` 1.5.11 (`correctifs-globaux.ts`, sans modifier les modules officiels) : refus
+    « non payé » de la délivrance et du prélèvement affiché en français ; bandeau « Non payé » dans les actions
+    de la prescription à la pharmacie (`prescription-action-button-slot`) ; ligne de lot vide (« Lot : - ,
+    Quantité 0 », lot fictif du lieu de délivrance renvoyé avec `emptyBatch=1`) masquée quand un vrai lot existe ;
+    statuts de facture (PENDING, POSTED, PAID…) et Male/Female traduits à l'affichage ; Renouvellements à 0 par
+    défaut ; boutons de la pharmacie qui passent à la ligne ; clic sur un impayé = la facture.
+  - Données : « Demande d’examen » avec apostrophe typographique (le panneau du labo affichait `&#39;`), unités
+    batt/min et resp/min, dataset Impayés avec `facture_uuid`.
+  - Retour arrière : images `clinic-platform-backend:hgest-1.0.0` et `clinic-platform-frontend:tdb-1.5.10`.
 
 ### Décisions
 - Facturation : on conserve le module `billing` d'OpenMRS (+ `stockmanagement`) ; le microservice `caisse` n'est pas étendu.
