@@ -1,10 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search, Tag } from '@carbon/react';
-import { DATASETS, formatDay, formatFcfa, num, text, useDataSet } from '../api';
+import { DATASETS, formatDay, formatFcfa, num, text, useDataSet, type Row } from '../api';
 import DataTable, { type Column } from '../data-table.component';
+import { navigate } from '@openmrs/esm-framework';
 import { openPatientChart } from '../patients/patients-tab.component';
 import styles from '../root.scss';
+
+/** Clic sur un impayé : la facture elle-même (pour encaisser), sinon le dossier du patient */
+function ouvrirFacture(row: Row) {
+  if (row.uuid && row.facture_uuid) {
+    navigate({ to: `\${openmrsSpaBase}/home/billing/patient/${row.uuid}/${row.facture_uuid}` });
+  } else {
+    openPatientChart(row);
+  }
+}
 
 /** Factures non soldées : qui doit combien, depuis quand, et comment le joindre */
 const ImpayesTab: React.FC = () => {
@@ -67,7 +77,7 @@ const ImpayesTab: React.FC = () => {
         loading={loading}
         error={error}
         emptyText={t('aucunImpaye', 'Aucune facture impayée.')}
-        onRowClick={openPatientChart}
+        onRowClick={ouvrirFacture}
       />
     </>
   );

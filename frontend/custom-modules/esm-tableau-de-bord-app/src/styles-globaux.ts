@@ -33,6 +33,21 @@ export const STYLES_GLOBAUX = `
   flex: 1 1 auto;
   max-width: none;
 }
+
+/* Pharmacie : les boutons Terminer / Interruption / Délivrer d'une prescription restent sur une rangée
+   (flex sans retour à la ligne) et débordent sur la carte quand la largeur manque : ils passent à la ligne.
+   Le bandeau « Non payé » (hgest-paiement-banniere) occupe toute la largeur au-dessus. */
+[class*="-esm-dispensing__action-buttons__actionBtns"] {
+  align-self: stretch;
+  max-width: 100%;
+  margin-top: 0.5rem;
+}
+[class*="-esm-dispensing__action-buttons__extensionSlot"] {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+}
 `;
 
 export function injecterStylesGlobaux(): void {

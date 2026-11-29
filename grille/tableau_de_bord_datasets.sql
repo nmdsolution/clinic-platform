@@ -750,6 +750,7 @@ SELECT 'Tableau de bord - Impayés', 'Factures non soldées, avec le reste à pa
   <parameters id="5"/>
   <sqlQuery>SELECT p.uuid AS uuid,
        b.receipt_number AS facture,
+       b.uuid AS facture_uuid,
        DATE_FORMAT(b.date_created, &apos;%Y-%m-%d&apos;) AS date_facture,
        DATEDIFF(CURDATE(), b.date_created) AS jours,
        pi.identifier AS dossier,
@@ -784,6 +785,7 @@ UPDATE serialized_object SET serialized_data = '<org.openmrs.module.reporting.da
   <parameters id="5"/>
   <sqlQuery>SELECT p.uuid AS uuid,
        b.receipt_number AS facture,
+       b.uuid AS facture_uuid,
        DATE_FORMAT(b.date_created, &apos;%Y-%m-%d&apos;) AS date_facture,
        DATEDIFF(CURDATE(), b.date_created) AS jours,
        pi.identifier AS dossier,

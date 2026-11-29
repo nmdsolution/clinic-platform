@@ -5,6 +5,7 @@
  */
 import { getAsyncLifecycle } from '@openmrs/esm-framework';
 import { injecterStylesGlobaux } from './styles-globaux';
+import { installerCorrectifsGlobaux } from './correctifs-globaux';
 
 const moduleName = '@face/esm-tableau-de-bord-app';
 
@@ -23,7 +24,12 @@ export const importTranslation = (require as any).context('../translations', fal
  */
 export function startupApp() {
   injecterStylesGlobaux();
+  // Refus « non payé » en français, lot vide masqué, statuts traduits, renouvellements à 0 (voir correctifs-globaux.ts)
+  installerCorrectifsGlobaux();
 }
+
+/** Pharmacie : bandeau « Non payé » dans les actions de la prescription (prescription-action-button-slot) */
+export const paiementBanniere = getAsyncLifecycle(() => import('./derogations/paiement-banniere.component'), options);
 
 /** Tableau de bord : /openmrs/spa/tableau-de-bord */
 export const root = getAsyncLifecycle(() => import('./root.component'), options);

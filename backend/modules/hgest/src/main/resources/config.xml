@@ -3,7 +3,7 @@
 <module configVersion="1.6">
 	<id>hgest</id>
 	<name>HGest FASSE</name>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<package>org.openmrs.module.hgest</package>
 	<author>HGest</author>
 	<description>

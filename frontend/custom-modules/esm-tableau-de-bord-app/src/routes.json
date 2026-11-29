@@ -30,6 +30,14 @@
       "offline": false
     },
     {
+      "name": "hgest-paiement-banniere",
+      "component": "paiementBanniere",
+      "slot": "prescription-action-button-slot",
+      "order": 0,
+      "online": true,
+      "offline": false
+    },
+    {
       "name": "assistant-ia",
       "component": "assistantBouton",
       "slot": "top-nav-actions-slot",
