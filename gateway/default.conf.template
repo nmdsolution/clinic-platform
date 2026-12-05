@@ -82,6 +82,12 @@ server {
     proxy_pass $frontend;
   }
 
+  # Anciens liens « Admission Locations / Bed Types / Bed Tags » de l'administration : ils visent l'OWA
+  # bedmanagement, jamais installée (404). Le paramétrage des lits se fait dans l'écran O3 « Gestion des lits ».
+  location ^~ /openmrs/owa/bedmanagement {
+    return 302 /openmrs/spa/bed-management;
+  }
+
   location /openmrs {
     set $backend http://backend:8080;
     proxy_read_timeout 300s;

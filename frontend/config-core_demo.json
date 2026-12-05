@@ -30,6 +30,11 @@
     }
   },
   "@openmrs/esm-patient-tests-app": {
+    "resultsViewerConcepts": [
+      {
+        "conceptUuid": "81d547fb-f646-5ccf-9f62-01d502fa4084"
+      }
+    ],
     "orders": {
       "labOrderableConcepts": [
         "81d547fb-f646-5ccf-9f62-01d502fa4084"

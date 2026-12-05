@@ -101,6 +101,11 @@ server {
     proxy_pass $frontend;
   }
 
+  # Anciens liens « Admission Locations / Bed Types / Bed Tags » : OWA bedmanagement non installée (404)
+  location ^~ /openmrs/owa/bedmanagement {
+    return 302 /openmrs/spa/bed-management;
+  }
+
   location /openmrs {
     set $backend http://backend:8080;
     proxy_read_timeout 300s;

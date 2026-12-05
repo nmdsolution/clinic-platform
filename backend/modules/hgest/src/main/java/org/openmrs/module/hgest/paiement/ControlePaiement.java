@@ -111,7 +111,12 @@ public class ControlePaiement {
 		}
 
 		List<?> lignes = sql("SELECT b.status AS c0, li.status AS c1, li.price * li.quantity AS c2, b.receipt_number AS c3,"
-				+ " COALESCE(s.name, d.name, li.price_name) AS c4"
+				+ " COALESCE(s.name, d.name, li.price_name) AS c4,"
+				// Reste dû sur la facture : un paiement partiel n'est pas affecté à une ligne par le module billing
+				+ " (SELECT COALESCE(SUM(l2.price * l2.quantity), 0) FROM cashier_bill_line_item l2"
+				+ "   WHERE l2.bill_id = b.bill_id AND l2.voided = 0)"
+				+ " - (SELECT COALESCE(SUM(p.amount), 0) FROM cashier_bill_payment p"
+				+ "   WHERE p.bill_id = b.bill_id AND p.voided = 0) AS c5"
 				+ " FROM cashier_bill_line_item li"
 				+ " JOIN cashier_bill b ON b.bill_id = li.bill_id"
 				+ " LEFT JOIN cashier_billable_service s ON s.service_id = li.service_id"
@@ -123,7 +128,10 @@ public class ControlePaiement {
 			return Situation.de(Etat.SANS_FACTURE);
 		}
 		Object[] l = (Object[]) lignes.get(0);
-		BigDecimal montant = l[2] == null ? BigDecimal.ZERO : new BigDecimal(l[2].toString());
+		BigDecimal ligne = l[2] == null ? BigDecimal.ZERO : new BigDecimal(l[2].toString());
+		BigDecimal resteFacture = l[5] == null ? ligne : new BigDecimal(l[5].toString());
+		// Montant à encaisser pour débloquer l'acte : la ligne, ou moins si la facture est déjà en partie payée
+		BigDecimal montant = ligne.min(resteFacture);
 		if (STATUTS_REGLES.contains(String.valueOf(l[0])) || STATUTS_REGLES.contains(String.valueOf(l[1]))
 				|| montant.signum() <= 0) {
 			return Situation.de(Etat.PAYE);
@@ -143,7 +151,7 @@ public class ControlePaiement {
 	}
 
 	public String message(Situation s, String action) {
-		return action + " refusé(e) : « " + StringUtils.defaultIfBlank(s.acte, "cet acte") + " » n'est pas payé ("
+		return action + " refusé(e) : « " + StringUtils.defaultIfBlank(s.acte, "cet acte") + " » n'est pas payé (reste à payer "
 				+ formatFcfa(s.montant) + ", facture " + StringUtils.defaultString(s.facture)
 				+ "). Encaissez-le à la caisse, ou demandez une dérogation (Ventes › Dérogations).";
 	}

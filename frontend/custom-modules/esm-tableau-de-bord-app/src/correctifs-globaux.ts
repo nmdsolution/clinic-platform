@@ -25,6 +25,26 @@ const TEXTES: Record<string, string> = {
 
 const REFUS_PAIEMENT = /n'est pas payé|n’est pas payé/;
 
+/** Heure du dernier refus « non payé » affiché par nous : l'alerte technique du module qui suit est masquée. */
+let dernierRefus = 0;
+
+/**
+ * Après un refus « non payé », le module officiel (labo, pharmacie) affiche aussi sa propre alerte
+ * « Server responded with 400… for url …/fulfillerdetails » : doublon technique, masqué.
+ */
+function masquerAlerteTechnique(el: Element): void {
+  if (Date.now() - dernierRefus > 10000) {
+    return;
+  }
+  const texte = el.textContent ?? '';
+  if (/Server responded with/.test(texte) && /fulfillerdetails|MedicationDispense/.test(texte)) {
+    const bloc = el.closest(
+      '.cds--inline-notification, .cds--toast-notification, .cds--actionable-notification, [class*="snackbar"]',
+    );
+    (bloc as HTMLElement | null)?.style.setProperty('display', 'none');
+  }
+}
+
 function messageDuServeur(corps: unknown): string | null {
   if (!corps || typeof corps !== 'object') {
     return null;
@@ -56,6 +76,7 @@ function installerFetch(): void {
         const corps = await reponse.clone().json().catch(() => null);
         const message = messageDuServeur(corps);
         if (message && REFUS_PAIEMENT.test(message)) {
+          dernierRefus = Date.now();
           showSnackbar({
             kind: 'error',
             isLowContrast: false,
@@ -110,6 +131,7 @@ function traduireNoeud(noeud: Node): void {
       n = marcheur.nextNode();
     }
     const el = noeud as Element;
+    masquerAlerteTechnique(el);
     const champs: Array<HTMLInputElement> = el.matches?.('input#prescriptionRefills')
       ? [el as HTMLInputElement]
       : Array.from(el.querySelectorAll?.('input#prescriptionRefills') ?? []);
