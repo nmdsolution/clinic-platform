@@ -61,12 +61,12 @@
     }
   },
   "@openmrs/esm-styleguide": {
-    "Brand color #1": "#005d5d"
+    "Brand color #1": "#0851c5"
   },
   "@openmrs/esm-primary-navigation-app": {
     "logo": {
-      "src": "/assets/logo-clinic.png",
-      "alt": "HGest"
+      "src": "/assets/logo-medora-clair.png",
+      "alt": "MEDORA"
     },
     "extensionSlots": {
       "app-menu-slot": {

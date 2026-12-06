@@ -95,6 +95,19 @@ server {
     return 301 /openmrs/spa/;
   }
 
+  location /assets/ {
+    root /usr/share/nginx/html;
+    expires 30d;
+    add_header Cache-Control "public, immutable";
+  }
+
+  location = /favicon.ico {
+    alias /usr/share/nginx/html/assets/medora-insigne.png;
+    add_header Content-Type image/png;
+    expires 30d;
+    add_header Cache-Control "public, immutable";
+  }
+
   location /openmrs/spa/ {
     set $frontend http://frontend;
     rewrite ^/openmrs/spa/(.*) /$1 break;

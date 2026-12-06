@@ -16,7 +16,7 @@ import {
 } from '@openmrs/esm-framework';
 import { type ConfigSchema } from '../config-schema';
 import illustration from './login-illustration.jpg';
-import brandLogo from '../logo-fasse.png';
+import brandLogo from '../medora-insigne.png';
 import styles from './login.scss';
 
 export interface LoginReferrer {
@@ -300,7 +300,7 @@ const Login: React.FC = () => {
                 <span className={styles.brandIcon} aria-hidden="true">
                   <img src={brandLogo} alt="" className={styles.brandLogoImg} />
                 </span>
-                <span className={styles.brandWordmark}>{t('appName', 'Fondation Médicale FASSE')}</span>
+                <span className={styles.brandWordmark}>{t('appName', 'MEDORA')}</span>
               </div>
 
               {errorMessage && (

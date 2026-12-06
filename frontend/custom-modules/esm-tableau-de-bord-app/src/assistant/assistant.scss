@@ -2,7 +2,7 @@
   color: #ffffff;
 }
 
-// Panneau fixé à droite, sous la barre verte
+// Panneau fixé à droite, sous la barre bleue
 .panneau {
   position: fixed;
   top: 3rem;
@@ -22,7 +22,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  background: #005d5d;
+  background: #0851c5;
   color: #ffffff;
 }
 
@@ -74,9 +74,9 @@
 
 .suggestion {
   padding: 0.6rem 0.75rem;
-  border: 1px solid #005d5d;
+  border: 1px solid #0851c5;
   background: #ffffff;
-  color: #005d5d;
+  color: #0851c5;
   font: inherit;
   font-size: 0.875rem;
   text-align: left;
@@ -91,7 +91,7 @@
   align-self: flex-end;
   max-width: 85%;
   padding: 0.6rem 0.8rem;
-  background: #005d5d;
+  background: #0851c5;
   color: #ffffff;
   font-size: 0.9rem;
   white-space: pre-wrap;

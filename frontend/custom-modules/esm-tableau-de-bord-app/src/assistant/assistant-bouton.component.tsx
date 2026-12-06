@@ -150,9 +150,9 @@ const AssistantBouton: React.FC = () => {
         <ChatBot size={20} />
       </HeaderGlobalAction>
       {ouvert && (
-        <aside className={styles.panneau} aria-label="Assistant HGest">
+        <aside className={styles.panneau} aria-label="Assistant MEDORA">
           <header className={styles.entete}>
-            <span className={styles.titre}>Assistant HGest</span>
+            <span className={styles.titre}>Assistant MEDORA</span>
             <button type="button" className={styles.fermer} onClick={() => setOuvert(false)} aria-label="Fermer">
               <Close size={20} />
             </button>

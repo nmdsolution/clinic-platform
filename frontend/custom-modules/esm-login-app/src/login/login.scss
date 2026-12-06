@@ -5,14 +5,14 @@
 // need to account for.
 
 :root {
-  --brand-90: #002d2d;
-  --brand-80: #003d3d;
-  --brand-70: #004144;
-  --brand-60: #005d5d;
-  --brand-50: #007d79;
-  --brand-40: #3fa39c;
-  --brand-20: #9ed8d3;
-  --brand-10: #e2f1f0;
+  --brand-90: #01033f;
+  --brand-80: #092b68;
+  --brand-70: #103d8b;
+  --brand-60: #0851c5;
+  --brand-50: #2469d2;
+  --brand-40: #679cec;
+  --brand-20: #afcdf8;
+  --brand-10: #e7f0ff;
 }
 
 .page {
@@ -23,7 +23,7 @@
   padding: 24px 16px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(140deg, #eaf5f4 0%, #dff0ef 45%, #cfe8f3 100%);
+  background: linear-gradient(140deg, #f0f5ff 0%, #e4eeff 45%, #d5e5fc 100%);
   font-family: 'IBM Plex Sans', -apple-system, sans-serif;
 }
 
@@ -49,7 +49,7 @@
 .bgBlobA {
   width: 520px;
   height: 520px;
-  background: rgba(63, 163, 156, 0.14);
+  background: rgba(103, 156, 236, 0.14);
   top: -160px;
   left: -120px;
 }
@@ -57,7 +57,7 @@
 .bgBlobB {
   width: 380px;
   height: 380px;
-  background: rgba(0, 93, 93, 0.08);
+  background: rgba(8, 81, 197, 0.08);
   bottom: -130px;
   right: -90px;
 }
@@ -65,7 +65,7 @@
 .bgRing {
   width: 150px;
   height: 150px;
-  border: 1px solid rgba(0, 93, 93, 0.14);
+  border: 1px solid rgba(8, 81, 197, 0.14);
   top: 120px;
   right: 180px;
   display: none;
@@ -91,7 +91,7 @@
   max-width: 1120px;
   background: #ffffff;
   border-radius: 28px;
-  box-shadow: 0 24px 64px rgba(0, 45, 45, 0.14);
+  box-shadow: 0 24px 64px rgba(1, 3, 63, 0.14);
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
@@ -103,7 +103,7 @@
 
 .illustrationPanel {
   position: relative;
-  background: linear-gradient(160deg, #e2f1f0 0%, #c9e7e4 100%);
+  background: linear-gradient(160deg, #e7f0ff 0%, #cedffb 100%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -134,7 +134,7 @@
 .illustrationBlobB {
   width: 120px;
   height: 120px;
-  background: rgba(63, 163, 156, 0.22);
+  background: rgba(103, 156, 236, 0.22);
   bottom: 60px;
   left: -30px;
 }
@@ -171,7 +171,7 @@
 .illustrationCard {
   background: #ffffff;
   border-radius: 20px 20px 0 0;
-  box-shadow: 0 12px 32px rgba(0, 45, 45, 0.18);
+  box-shadow: 0 12px 32px rgba(1, 3, 63, 0.18);
   padding: 16px 20px 0;
   max-width: 300px;
 }
@@ -214,7 +214,7 @@
 
   &:has(.localeSelect:focus-visible) {
     background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(0, 125, 121, 0.16);
+    box-shadow: 0 0 0 3px rgba(36, 105, 210, 0.16);
   }
 
   &:has(.localeSelect:disabled) {
@@ -311,7 +311,7 @@
   &:focus-within {
     background: #ffffff;
     border-color: var(--brand-50);
-    box-shadow: 0 0 0 4px rgba(0, 125, 121, 0.13);
+    box-shadow: 0 0 0 4px rgba(36, 105, 210, 0.13);
   }
 
   :global(.cds--form-item) {
@@ -385,7 +385,7 @@
   border-radius: 999px;
   font: 500 15px 'IBM Plex Sans', sans-serif;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0, 93, 93, 0.22);
+  box-shadow: 0 8px 20px rgba(8, 81, 197, 0.22);
   transition: background 0.15s, transform 0.1s;
   display: flex;
   align-items: center;
