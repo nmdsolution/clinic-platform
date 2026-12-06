@@ -39,22 +39,22 @@ RUN cp -R /openmrs_distro/backend/distro/target/sdk-distro/web/openmrs_config /o
 # Replace OpenMRS branding in Legacy UI WAR (done in dev stage where we have root write access):
 #   - replace logo image with clinic logo
 #   - patch messages.properties title if the file exists in the WAR
-COPY frontend/custom-modules/esm-login-app/src/logo-clinic.png /tmp/logo-clinic.png
+COPY frontend/custom-modules/esm-login-app/src/medora-insigne.png /tmp/medora-insigne.png
 RUN mkdir -p /tmp/logo/images && \
-    cp /tmp/logo-clinic.png /tmp/logo/images/openmrs_logo_white.gif && \
+    cp /tmp/medora-insigne.png /tmp/logo/images/openmrs_logo_white.gif && \
     cp /openmrs/distribution/openmrs_core/openmrs.war /tmp/logo/openmrs.war && \
     cd /tmp/logo && \
     MSGS=$(jar tf openmrs.war | grep 'messages\.properties$' | head -1) && \
     if [ -n "$MSGS" ]; then \
       mkdir -p "$(dirname $MSGS)" && \
       jar xf openmrs.war "$MSGS" && \
-      sed -i 's/^openmrs\.title=.*/openmrs.title=HGest/' "$MSGS" && \
+      sed -i 's/^openmrs\.title=.*/openmrs.title=MEDORA/' "$MSGS" && \
       jar uf openmrs.war images/openmrs_logo_white.gif "$MSGS"; \
     else \
       jar uf openmrs.war images/openmrs_logo_white.gif; \
     fi && \
     cp openmrs.war /openmrs/distribution/openmrs_core/openmrs.war && \
-    rm -rf /tmp/logo /tmp/logo-clinic.png
+    rm -rf /tmp/logo /tmp/medora-insigne.png
 
 # Clean up after copying needed artifacts
 RUN mvn $MVN_ARGS clean
